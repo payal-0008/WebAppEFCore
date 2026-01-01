@@ -1,0 +1,55 @@
+﻿@model List<Student>
+
+@{
+    ViewData["Title"] = "Student List";
+}
+
+<h1>List of Students</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Id
+            </th>
+            <th>
+               Name
+            </th>
+            <th>
+                Age
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                    @item.Id
+            </td>
+            <td>
+                    @item.Name
+            </td>
+            <td>
+                    @item.Age
+            </td>
+            <td>
+                    <a class="btn btn-outline-info" asp-action="Details" asp-route-id="@item.Id">Details</a> 
+                <a class="btn btn-outline-warning" asp-action="Edit" asp-route-id="@item.Id">Edit</a> 
+               
+                <a class="btn btn-outline-danger" onclick="confirm_delete(@item.Id)">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+<script>
+        function confirm_delete(id) {
+        if (confirm(`Are you sure you want to delete this student with id ${id}? `)) {
+            window.location.href = '/Student/Delete/' + id;
+        }
+    }
+</script>
